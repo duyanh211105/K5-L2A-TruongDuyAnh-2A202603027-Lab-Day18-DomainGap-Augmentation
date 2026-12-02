@@ -1,0 +1,99 @@
+{
+  "name": "thu5_offline_style_paste",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Thêm augmentation offline (đổi phong cách FDA sang tông ảnh thật và dán thêm car/person cỡ nhỏ) kết hợp mosaic ở 600 bước.",
+    "real": 3,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.4,
+      "mosaic": 0.8,
+      "mixup": 0.1
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_car": 2,
+      "paste_person": 2,
+      "brightness": 0.15,
+      "contrast": 0.15
+    },
+    "iterations": 600,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 100
+  },
+  "device": "0",
+  "train_seconds": 86,
+  "labels": "80a9075231f5",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 11,
+        "fp": 12,
+        "ap50": 38.3,
+        "recall": 45.8,
+        "precision": 47.8
+      },
+      "car": {
+        "support": 101,
+        "tp": 65,
+        "fp": 14,
+        "ap50": 68.8,
+        "recall": 64.4,
+        "precision": 82.3
+      },
+      "all": {
+        "support": 125,
+        "tp": 76,
+        "fp": 26,
+        "ap50": 53.5,
+        "recall": 60.8,
+        "precision": 74.5
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 98.0
+      }
+    }
+  }
+}
